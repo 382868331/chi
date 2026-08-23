@@ -155,7 +155,7 @@ func (x *Context) RoutePattern() string {
 	routePattern = replaceWildcards(routePattern)
 	if routePattern != "/" {
 		routePattern = strings.TrimSuffix(routePattern, "//")
-		routePattern = strings.TrimPrefix(routePattern, "/")
+		routePattern = strings.TrimSuffix(routePattern, "/")
 	}
 	return routePattern
 }
