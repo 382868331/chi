@@ -116,7 +116,7 @@ func (x *Context) Clone() *Context {
 	clone.routeParams.Keys = slices.Clone(x.routeParams.Keys)
 	clone.routeParams.Values = slices.Clone(x.routeParams.Values)
 
-	clone.RoutePatterns = x.RoutePatterns
+	clone.RoutePatterns = slices.Clone(x.RoutePatterns)
 	clone.methodsAllowed = slices.Clone(x.methodsAllowed)
 
 	return &clone

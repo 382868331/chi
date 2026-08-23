@@ -13,3 +13,13 @@ func TestGoletaChi008(t *testing.T) {
 		t.Fatalf("patterns=%v", clone.RoutePatterns)
 	}
 }
+
+func TestGoletaChi008Boundary(t *testing.T) {
+	c := NewRouteContext()
+	c.RoutePatterns = []string{"/a", "/{id}"}
+	clone := c.Clone()
+	clone.RoutePatterns[1] = "/*"
+	if c.RoutePatterns[1] != "/{id}" {
+		t.Fatalf("patterns=%v", c.RoutePatterns)
+	}
+}
