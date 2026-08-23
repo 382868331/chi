@@ -13,3 +13,13 @@ func TestGoletaChi007(t *testing.T) {
 		t.Fatalf("values=%v", clone.URLParams.Values)
 	}
 }
+
+func TestGoletaChi007Boundary(t *testing.T) {
+	c := NewRouteContext()
+	c.URLParams.Add("id", "1")
+	clone := c.Clone()
+	clone.URLParams.Values[0] = "3"
+	if c.URLParams.Values[0] != "1" {
+		t.Fatalf("values=%v", c.URLParams.Values)
+	}
+}
