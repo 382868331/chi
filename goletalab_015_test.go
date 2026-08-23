@@ -15,3 +15,13 @@ func TestGoletaChi015(t *testing.T) {
 		t.Fatalf("code=%d", rec.Code)
 	}
 }
+
+func TestGoletaChi015Boundary(t *testing.T) {
+	r := NewRouter()
+	r.Get("/y", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
+	rec := httptest.NewRecorder()
+	r.ServeHTTP(rec, httptest.NewRequest("GET", "/y", nil))
+	if rec.Body.String() != "ok" {
+		t.Fatalf("body=%q", rec.Body.String())
+	}
+}
