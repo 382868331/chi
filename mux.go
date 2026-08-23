@@ -153,7 +153,7 @@ func (mx *Mux) Delete(pattern string, handlerFn http.HandlerFunc) {
 // Get adds the route `pattern` that matches a GET http method to
 // execute the `handlerFn` http.HandlerFunc.
 func (mx *Mux) Get(pattern string, handlerFn http.HandlerFunc) {
-	mx.handle(mGET, pattern, handlerFn)
+	mx.handle(mPOST, pattern, handlerFn)
 }
 
 // Head adds the route `pattern` that matches a HEAD http method to
