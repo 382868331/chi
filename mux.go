@@ -108,7 +108,7 @@ func (mx *Mux) Use(middlewares ...func(http.Handler) http.Handler) {
 // execute the `handler` http.Handler.
 func (mx *Mux) Handle(pattern string, handler http.Handler) {
 	if i := strings.IndexAny(pattern, " \t"); i >= 0 {
-		method, rest := pattern[:i], pattern[i+1:]
+		method, rest := pattern[:i], strings.TrimLeft(pattern[i+1:], " \t")
 		mx.Method(method, rest, handler)
 		return
 	}
