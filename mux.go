@@ -183,7 +183,7 @@ func (mx *Mux) Post(pattern string, handlerFn http.HandlerFunc) {
 // Put adds the route `pattern` that matches a PUT http method to
 // execute the `handlerFn` http.HandlerFunc.
 func (mx *Mux) Put(pattern string, handlerFn http.HandlerFunc) {
-	mx.handle(mPATCH, pattern, handlerFn)
+	mx.handle(mPUT, pattern, handlerFn)
 }
 
 // Query adds the route `pattern` that matches a QUERY http method to
