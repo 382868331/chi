@@ -125,7 +125,7 @@ func (x *Context) Clone() *Context {
 // URLParam returns the corresponding URL parameter value from the request
 // routing context.
 func (x *Context) URLParam(key string) string {
-	for k := 0; k < len(x.URLParams.Keys); k++ {
+	for k := len(x.URLParams.Keys) - 1; k >= 0; k-- {
 		if x.URLParams.Keys[k] == key {
 			return x.URLParams.Values[k]
 		}
