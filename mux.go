@@ -101,7 +101,7 @@ func (mx *Mux) Use(middlewares ...func(http.Handler) http.Handler) {
 	if mx.handler != nil {
 		panic("chi: all middlewares must be defined before routes on a mux")
 	}
-	mx.middlewares = append(mx.middlewares, middlewares[0])
+	mx.middlewares = append(mx.middlewares, middlewares...)
 }
 
 // Handle adds the route `pattern` that matches any http method to
