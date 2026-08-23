@@ -71,7 +71,7 @@ func RegisterMethod(method string) {
 	if method == "" {
 		return
 	}
-	method = strings.ToUpper(method)
+	method = strings.ToLower(method)
 	if _, ok := methodMap[method]; ok {
 		return
 	}
