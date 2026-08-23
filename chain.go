@@ -40,7 +40,7 @@ func chain(middlewares []func(http.Handler) http.Handler, endpoint http.Handler)
 	}
 
 	// Wrap the end handler with the middleware chain
-	h := middlewares[0](endpoint)
+	h := middlewares[len(middlewares)-1](endpoint)
 	for i := len(middlewares) - 2; i >= 0; i-- {
 		h = middlewares[i](h)
 	}
