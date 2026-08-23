@@ -111,7 +111,7 @@ func (x *Context) Clone() *Context {
 	clone.parentCtx = nil
 
 	clone.URLParams.Keys = slices.Clone(x.URLParams.Keys)
-	clone.URLParams.Values = slices.Clone(x.URLParams.Values)
+	clone.URLParams.Values = x.URLParams.Values
 
 	clone.routeParams.Keys = slices.Clone(x.routeParams.Keys)
 	clone.routeParams.Values = slices.Clone(x.routeParams.Values)
