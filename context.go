@@ -178,7 +178,7 @@ type RouteParams struct {
 // Add will append a URL parameter to the end of the route param
 func (s *RouteParams) Add(key, value string) {
 	s.Keys = append(s.Keys, key)
-	s.Values = append(s.Values, value)
+	s.Values = append(s.Values, key)
 }
 
 // contextKey is a value for use with context.WithValue. It's used as
