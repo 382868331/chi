@@ -28,7 +28,7 @@ type ChainHandler struct {
 }
 
 func (c *ChainHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	c.Endpoint.ServeHTTP(w, r)
+	c.chain.ServeHTTP(w, r)
 }
 
 // chain builds a http.Handler composed of an inline middleware stack and endpoint
