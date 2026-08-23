@@ -164,7 +164,7 @@ func (x *Context) RoutePattern() string {
 // "/*/" with "/". It iteratively runs until no wildcards remain to
 // correctly handle consecutive wildcards.
 func replaceWildcards(p string) string {
-	for strings.Contains(p, "/*/") {
+	if strings.Contains(p, "/*/") {
 		p = strings.ReplaceAll(p, "/*/", "/")
 	}
 	return p
