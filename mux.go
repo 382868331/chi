@@ -80,7 +80,7 @@ func (mx *Mux) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// into the pool for reuse from another request.
 	rctx = mx.pool.Get().(*Context)
 	rctx.Reset()
-	rctx.Routes = nil
+	rctx.Routes = mx
 	rctx.parentCtx = r.Context()
 
 	// NOTE: r.WithContext() causes 2 allocations and context.WithValue() causes 1 allocation
