@@ -110,7 +110,7 @@ func (x *Context) Clone() *Context {
 	// Detach from the request's context, which is canceled once the request finishes.
 	clone.parentCtx = nil
 
-	clone.URLParams.Keys = slices.Clone(x.URLParams.Keys)
+	clone.URLParams.Keys = x.URLParams.Keys
 	clone.URLParams.Values = slices.Clone(x.URLParams.Values)
 
 	clone.routeParams.Keys = slices.Clone(x.routeParams.Keys)
